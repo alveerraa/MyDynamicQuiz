@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Quiz App</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Dynamic Quiz Application</h1>
+
+    <!-- Start Screen -->
+    <div id="start-screen">
+      <div class="form-group">
+        <label for="category">Select Category:</label>
+        <select id="category">
+          <option value="general">General Knowledge</option>
+          <option value="math">Math</option>
+          <option value="science">Science</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="difficulty">Select Difficulty:</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <button id="startBtn">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="hidden">
+      <div class="progress-bar">
+        Question <span id="currentQ">1</span> / <span id="totalQ"></span>
+      </div>
+      <div id="question-container">
+        <p id="question"></p>
+        <ul id="optionsList"></ul>
+      </div>
+      <div id="timer">
+        <div class="timer-bar" id="timer-bar"></div>
+        Time Left: <span id="time">30</span>s
+      </div>
+      <div id="navigation">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+        <button id="submitBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="hidden">
+      <h2>Quiz Results</h2>
+      <p>Total Questions: <span id="totalQuestions"></span></p>
+      <p>Correct Answers: <span id="correctAnswers"></span></p>
+      <p>Incorrect Answers: <span id="incorrectAnswers"></span></p>
+      <p>Unanswered Questions: <span id="unanswered"></span></p>
+      <canvas id="resultChart" width="400" height="200"></canvas>
+      <button id="restartBtn">Restart Quiz</button>
+    </div>
+  </div>
+
+  <script src="assets/js/quiz.js"></script>
+</body>
+</html>
